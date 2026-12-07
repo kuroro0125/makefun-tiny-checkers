@@ -42,3 +42,17 @@ against an independent naive 8x8 move generator: perft from the start
 position 7 / 49 / 302 / 1469, 600 random-soup positions and 60 random
 playout games with zero move-set mismatches, plus the forced-capture,
 double-jump and crown-ends-move puzzles.
+
+## Design notes
+
+The position lives in bitboards, so move generation works on whole
+sets of pieces at once rather than square by square. Search is negamax
+with alpha-beta pruning, capped at a fixed budget of 6,000 nodes per
+move; when the horizon is reached, a capture-only quiescence search
+runs until the position is quiet. A transposition table caches results
+across the search, and killer-move ordering tries quiet moves that
+caused cutoffs earlier, so the tree stays narrow. Kings are valued at
+200 against 100 for a man, a ratio settled by local strength trials.
+The move generator was verified two ways: perft counts of 7 / 49 /
+302 / 1469 from the start position, and 600 randomized positions
+checked against an independent naive generator with zero mismatches.
