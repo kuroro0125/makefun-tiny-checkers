@@ -45,23 +45,8 @@ double-jump and crown-ends-move puzzles.
 
 ## Design notes
 
-The position lives in bitboards, so move generation works on whole
-sets of pieces at once rather than square by square. Search is negamax
-with alpha-beta pruning, capped at a fixed budget of 6,000 nodes per
-move; when the horizon is reached, a capture-only quiescence search
-runs until the position is quiet. A transposition table caches results
-across the search, and killer-move ordering tries quiet moves that
-caused cutoffs earlier, so the tree stays narrow. Kings are valued at
-200 against 100 for a man, a ratio settled by local strength trials.
-The move generator was verified two ways: perft counts of 7 / 49 /
-302 / 1469 from the start position, and 600 randomized positions
-checked against an independent naive generator with zero mismatches.
+Move generation works on whole sets of pieces at once. Search is negamax with alpha-beta, capped at a fixed budget of 6,000 nodes per move, with a capture-only quiescence search at the horizon. A transposition table caches results across the search and killer-move ordering keeps the tree narrow. Kings are valued at 200 against 100 for a man, a ratio settled by local strength trials.
 
 ## Clock and determinism
 
-Every move is derived only from the position, the game's move history
-and the trial seed — the engine never reads the wall clock and uses no
-unseeded randomness anywhere in the search, so a replayed trial
-reproduces the same games move for move. With a fixed budget of 6,000
-nodes per move, a full 24-game trial stays well inside the 360-second
-clock, taking about 111 seconds on the build machine.
+Every move comes only from the position, the move history and the trial seed — no wall clock, no unseeded randomness — so a replayed trial reproduces the same games move for move. A full 24-game trial takes about 111 seconds on the build machine, well inside the 360-second clock.
