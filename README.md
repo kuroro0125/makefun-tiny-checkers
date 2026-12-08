@@ -56,3 +56,12 @@ caused cutoffs earlier, so the tree stays narrow. Kings are valued at
 The move generator was verified two ways: perft counts of 7 / 49 /
 302 / 1469 from the start position, and 600 randomized positions
 checked against an independent naive generator with zero mismatches.
+
+## Clock and determinism
+
+Every move is derived only from the position, the game's move history
+and the trial seed — the engine never reads the wall clock and uses no
+unseeded randomness anywhere in the search, so a replayed trial
+reproduces the same games move for move. With a fixed budget of 6,000
+nodes per move, a full 24-game trial stays well inside the 360-second
+clock, taking about 111 seconds on the build machine.
